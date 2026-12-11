@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>计算器</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>计算器</h1>
+        <p>输入四则算式，或使用下方按键。</p>
+      </header>
+      <form id="calculator" aria-label="计算器">
+        <label for="expression">算式</label>
+        <input id="expression" name="expression" type="text" maxlength="256" placeholder="例如 (2 + 3) × 4"
+          autocomplete="off" spellcheck="false" aria-describedby="hint" />
+        <div class="readout">
+          <span>结果</span>
+          <output id="result" for="expression" role="status">—</output>
+        </div>
+        <div class="keys">
+          <button type="button" class="utility" data-action="clear">清空</button>
+          <button type="button" class="utility" data-key="(">(</button>
+          <button type="button" class="utility" data-key=")">)</button>
+          <button type="button" class="utility" data-action="backspace" aria-label="退格">⌫</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="operator" data-key="÷" aria-label="除以">÷</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" class="operator" data-key="×" aria-label="乘以">×</button>
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" class="operator" data-key="−" aria-label="减">−</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="." aria-label="小数点">.</button>
+          <button type="submit" class="equals" aria-label="计算">=</button>
+          <button type="button" class="operator" data-key="+" aria-label="加">+</button>
+        </div>
+      </form>
+      <p id="hint">Enter 计算 · Esc 清空 · 结果最多保留 12 位小数</p>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

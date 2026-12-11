@@ -1,0 +1,4 @@
+[
+  {"key": "address", "label": "服务器地址", "type": "url", "required": true},
+  {"key": "secret", "label": "密钥", "type": "secret", "required": true}
+]

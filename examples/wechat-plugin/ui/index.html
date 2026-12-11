@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>微信配置</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>微信配置</h1>
+      <p>填写服务器地址和密钥。宿主会按插件保存，移除后再次安装仍会显示。</p>
+      <form id="settings" method="post" action="/api/plugins/wechat/config" autocomplete="off">
+        <label>服务器地址
+          <input name="address" type="url" required maxlength="2048" placeholder="https://example.com/wechat" />
+        </label>
+        <label>密钥
+          <input name="secret" type="password" required maxlength="2048" autocomplete="new-password" />
+        </label>
+        <label class="reveal"><input type="checkbox" data-reveal="secret" /> 显示密钥</label>
+        <button type="submit">保存配置</button>
+      </form>
+      <p id="status" role="status">正在读取已保存的配置…</p>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "host": "192.168.1.163",
+  "port": 53306,
+  "username": "root",
+  "password": "test18888888",
+  "database": "test",
+  "tls": false
+}

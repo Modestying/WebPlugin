@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRUD Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>记录管理</h1>
+        <p id="connection">正在读取嵌入的数据库连接…</p>
+      </header>
+      <form id="editor" method="post" action="../api/notes">
+        <label>标题 <input name="title" type="text" required maxlength="120" autocomplete="off" /></label>
+        <label>内容 <textarea name="body" rows="4" maxlength="2000"></textarea></label>
+        <div class="actions">
+          <button type="submit">新增记录</button>
+          <button type="button" id="cancel" hidden>取消编辑</button>
+        </div>
+      </form>
+      <section>
+        <h2>已有记录</h2>
+        <p id="status" role="status">正在加载…</p>
+        <div class="results">
+          <table>
+            <thead>
+              <tr><th>标题</th><th>内容</th><th>操作</th></tr>
+            </thead>
+            <tbody id="notes"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

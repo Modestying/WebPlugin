@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub 配置</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>GitHub 配置</h1>
+      <p>填写 GitHub 账号和密码。它与其他插件的配置分开保存。</p>
+      <form id="settings" method="post" action="/api/plugins/github/config" autocomplete="off">
+        <label>账号
+          <input name="username" type="text" required maxlength="2048" autocomplete="off" />
+        </label>
+        <label>密码
+          <input name="password" type="password" required maxlength="2048" autocomplete="new-password" />
+        </label>
+        <label class="reveal"><input type="checkbox" data-reveal="password" /> 显示密码</label>
+        <button type="submit">保存配置</button>
+      </form>
+      <p id="status" role="status">正在读取已保存的配置…</p>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

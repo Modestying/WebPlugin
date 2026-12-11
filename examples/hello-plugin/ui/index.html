@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello 插件</title>
+    <style>
+      body { margin: 0; padding: 2rem; font: 1rem system-ui, sans-serif; color: #17243b; }
+      button { padding: .5rem .75rem; font: inherit; cursor: pointer; }
+      output { display: block; margin-top: 1rem; padding: 1rem; background: #eaf0ff; border-radius: .5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Hello 插件</h1>
+    <p>这个页面和它调用的后端来自同一个 ZIP。</p>
+    <button type="button" id="call">调用 Go API</button>
+    <output id="result" aria-live="polite"></output>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

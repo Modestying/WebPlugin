@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MySQL 数据库 Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>MySQL 数据库 Demo</h1>
+        <p>填写数据库连接信息与表名，预览最多 10 条记录。</p>
+      </header>
+      <form id="query" method="post" action="../api/query" autocomplete="off">
+        <div class="fields">
+          <label>主机名或 IP <input name="host" type="text" value="127.0.0.1" maxlength="253" required /></label>
+          <label>端口 <input name="port" type="number" value="3306" min="1" max="65535" required /></label>
+          <label>账号 <input name="username" type="text" maxlength="256" required /></label>
+          <label>密码 <input name="password" type="password" autocomplete="new-password" maxlength="1024" /></label>
+          <label>库名 <input name="database" type="text" maxlength="64" required /></label>
+          <label>表名 <input name="table" type="text" maxlength="64" required /></label>
+        </div>
+        <div class="actions">
+          <label class="tls"><input name="tls" type="checkbox" checked /> 启用 TLS 并校验证书</label>
+          <button type="submit">查询前 10 条</button>
+        </div>
+      </form>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">查询结果</h2>
+        <p id="status" role="status">尚未查询。</p>
+        <div id="results" class="results" role="region" aria-label="数据预览" tabindex="0" hidden>
+          <table>
+            <thead id="columns"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note">未指定排序，返回数据库本次读取到的最多 10 条记录。</p>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
